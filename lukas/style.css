@@ -1,0 +1,281 @@
+/* --- Configurações Básicas --- */
+:root {
+    --primary-color: #e53935; /* Vermelho/Carro Esportivo */
+    --secondary-color: #333;
+    --background-light: #f4f4f4;
+    --font-family: 'Arial', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-light);
+    color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- Header e Navegação --- */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar nav ul li {
+    margin-left: 25px;
+}
+
+.navbar nav ul li a {
+    color: var(--secondary-color);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navbar nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Seção Hero (Título) --- */
+.hero {
+    text-align: center;
+    padding: 60px 0 40px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.hero p {
+    margin-top: 10px;
+    color: #666;
+}
+
+/* --- Grid e Cards de Veículos (index.html) --- */
+.grid-veiculos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    padding-bottom: 50px;
+}
+
+.veiculo-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.veiculo-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Espaço da Imagem */
+.card-image-placeholder img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover; 
+    display: block;
+    background-color: #ccc; 
+}
+
+.card-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.card-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px; 
+}
+
+.btn-comprar {
+    display: block; 
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+    margin-bottom: 15px; 
+}
+
+.btn-comprar:hover {
+    background-color: #c42c28; 
+    text-decoration: none;
+}
+
+.card-content .preco {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 5px; 
+}
+
+.card-content .detalhe {
+    font-size: 0.9rem;
+    color: #666; 
+    margin-bottom: 0;
+}
+
+/* --- Rodapé (Footer) --- */
+footer {
+    background-color: var(--secondary-color);
+    color: #aaa;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* --- ESTILOS PARA A PÁGINA DE SIMULAÇÃO (simulacao.html) --- */
+.simulacao-form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 40px auto;
+    max-width: 550px;
+}
+
+.simulacao-form h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+.modelo-selecionado {
+    text-align: center;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.modelo-nome {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--background-light);
+}
+
+.simulacao-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.simulacao-form input[type="number"], 
+.simulacao-form input[type="text"], 
+.simulacao-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.btn-simular {
+    width: 100%;
+    margin-top: 30px;
+    background-color: var(--secondary-color); 
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-simular:hover {
+    background-color: #555;
+}
+
+#resultado-simulacao {
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px dashed var(--primary-color);
+    border-radius: 8px;
+    background-color: #fff3f3; 
+    text-align: center;
+}
+
+#resultado-simulacao p {
+    margin: 10px 0;
+}
+
+#resultado-simulacao .modelo-nome {
+    font-size: 1.6rem;
+    border-bottom: none;
+    margin: 5px 0;
+}
+
+.aviso-contato {
+    margin-top: 15px;
+    color: green;
+    font-weight: 600;
+}
+
+/* --- Media Query para Mobile --- */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+
+    .navbar nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+
+    .navbar nav ul li {
+        margin: 5px 10px;
+    }
+}

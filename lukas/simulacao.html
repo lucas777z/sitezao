@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação de Financiamento | Luketa Motors</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">Luketa Motors</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Voltar ao Catálogo</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="simulacao-form">
+            <h2>Simulação de Financiamento</h2>
+            
+            <p class="modelo-selecionado">Você está simulando o financiamento para o veículo:</p>
+            <p id="modelo-display" class="modelo-nome">Carregando Modelo...</p> 
+
+            <form id="form-simulacao">
+                
+                <label for="preco-veiculo">Valor Total do Veículo (R$):</label>
+                <input type="text" id="preco-input" name="preco-veiculo" readonly>
+                
+                <label for="entrada">Valor da Entrada (R$):</label>
+                <input type="number" id="entrada" name="entrada" min="0" placeholder="Ex: 10000" required>
+
+                <label for="parcelas">Número de Parcelas:</label>
+                <select id="parcelas" name="parcelas" required>
+                    <option value="12">12x (1 ano)</option>
+                    <option value="24">24x (2 anos)</option>
+                    <option value="36">36x (3 anos)</option>
+                    <option value="48" selected>48x (4 anos)</option> 
+                    <option value="60">60x (5 anos)</option>
+                </select>
+                
+                <button type="button" class="btn-simular" id="btn-calcular">
+                    Calcular Simulação
+                </button>
+            </form>
+            
+            <div id="resultado-simulacao">
+                <h3>Resultado da Simulação</h3>
+                <p>Valor Financiado: <span id="valor-financiado">R$ 0,00</span></p>
+                <p>Taxa de Juros (Exemplo): <span id="taxa-juros">1.5% ao mês</span></p>
+                <p>Parcela Mensal Estimada: <span id="parcela-mensal" class="modelo-nome">R$ 0,00</span></p>
+                <p class="aviso-contato">Os valores são estimativas. Nossa equipe entrará em contato para a proposta final!</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer id="contato">
+        <div class="container">
+            <p>&copy; 2025 Luketa Motors. Simulação sem valor contratual.</p>
+            <p>Atendimento: <a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a> | Pagamentos Seguros</p>
+        </div>
+    </footer>
+
+    <script>
+        // Armazena o preço do veículo para uso no cálculo
+        let precoTotalVeiculo = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const modeloDisplay = document.getElementById('modelo-display');
+            const precoInput = document.getElementById('preco-input');
+            const entradaElement = document.getElementById('entrada');
+            const parcelasElement = document.getElementById('parcelas');
+            
+            // 1. Coleta e Formata o Nome do Modelo (vindo da URL)
+            const modeloBruto = params.get('modelo');
+            const modeloFormatado = modeloBruto ? modeloBruto.replace(/-/g, ' ') : 'Modelo Não Selecionado';
+            modeloDisplay.textContent = modeloFormatado;
+
+            // 2. Coleta e Formata o Preço (vindo da URL)
+            const precoBruto = params.get('preco');
+            if (precoBruto) {
+                precoTotalVeiculo = parseFloat(precoBruto); 
+                const precoFormatado = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(precoTotalVeiculo);
+                precoInput.value = precoFormatado;
+                
+                // Sugere uma entrada inicial de 20% do valor total (ajuste aqui se quiser outro valor)
+                const entradaSugerida = Math.round(precoTotalVeiculo * 0.20);
+                entradaElement.value = entradaSugerida;
+            } else {
+                precoInput.value = 'Preço indisponível';
+            }
+
+            // 3. Adiciona eventos para cálculo interativo
+            document.getElementById('btn-calcular').addEventListener('click', calcularSimulacao);
+            entradaElement.addEventListener('input', calcularSimulacao);
+            parcelasElement.addEventListener('change', calcularSimulacao);
+            
+            // Executa o primeiro cálculo ao carregar a página
+            calcularSimulacao();
+        });
+
+        // FUNÇÃO DE CÁLCULO DE FINANCIAMENTO (Fórmula Price)
+        function calcularSimulacao() {
+            const entradaElement = document.getElementById('entrada');
+            const parcelasElement = document.getElementById('parcelas');
+            const valorFinanciadoSpan = document.getElementById('valor-financiado');
+            const parcelaMensalSpan = document.getElementById('parcela-mensal');
+
+            // Garante que a entrada seja um número positivo
+            let entrada = Math.abs(parseFloat(entradaElement.value) || 0);
+            const numParcelas = parseInt(parcelasElement.value);
+
+            // Validação
+            if (entrada > precoTotalVeiculo) {
+                alert('O valor da entrada não pode ser maior que o valor total do veículo! Ajustando para 20%...');
+                entrada = precoTotalVeiculo * 0.20; 
+                entradaElement.value = entrada.toFixed(0); 
+            }
+
+            // Parâmetros da Simulação (TAXA DE JUROS DE EXEMPLO)
+            const taxaJurosMensal = 0.015; // 1.5% ao mês (AJUSTE ESTE VALOR CONFORME SEU NEGÓCIO)
+            const valorFinanciado = precoTotalVeiculo - entrada;
+
+            // Variáveis da Fórmula Price
+            const i = taxaJurosMensal;
+            const n = numParcelas;
+            const PV = valorFinanciado;
+
+            const fator = Math.pow(1 + i, n);
+            let parcelaMensal = 0;
+
+            if (i > 0) { 
+                parcelaMensal = PV * (i * fator) / (fator - 1);
+            } else { 
+                // Se juros for zero (apenas para evitar erro de cálculo)
+                parcelaMensal = PV / n; 
+            }
+
+            // Formata e exibe os resultados na tela
+            const valorFinanciadoFormatado = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valorFinanciado);
+            const parcelaMensalFormatada = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(parcelaMensal);
+
+            valorFinanciadoSpan.textContent = valorFinanciadoFormatado;
+            parcelaMensalSpan.textContent = parcelaMensalFormatada;
+            
+            document.getElementById('taxa-juros').textContent = (taxaJurosMensal * 100).toFixed(1) + '% ao mês';
+        }
+    </script>
+</body>
+</html>
